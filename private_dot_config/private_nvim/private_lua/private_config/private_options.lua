@@ -6,12 +6,12 @@
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_ruby_provider = 0
 
--- Neovim 0.12 / 0.13+ native defaults
-vim.o.winborder = "rounded" -- Native rounded borders for floating windows
-vim.o.pumborder = "rounded" -- Native rounded borders for popup menus
-vim.o.exrc = true -- Allow trusted project-local configs (.nvim.lua / .exrc)
-vim.o.scrolloffpad = 1 -- Keep bottom padding at end of file (Neovim 0.13+)
-vim.opt.shortmess:append("u") -- Silence undo/redo messages (Neovim 0.13+)
+-- UI, editing, and project-local config defaults
+vim.o.winborder = "rounded"
+vim.o.pumborder = "rounded"
+vim.o.exrc = true
+vim.o.scrolloffpad = 1
+vim.opt.shortmess:append("u")
 
 -- Direct Android/Termux clipboard bridge (avoids probing X11/Wayland providers)
 if

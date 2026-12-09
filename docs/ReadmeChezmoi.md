@@ -35,8 +35,8 @@ This repository strictly enforces a zero-secrets security baseline:
 - **Defensive Safeguards & Pre-Push Audit (`gitleaks`):** `.gitignore` and `.chezmoiignore` block accidental tracking of `.env`, `.pem`, `.key`, or files matching credential patterns, and `gitleaks` is bundled to scan both the working directory and Git history before pushing:
 
   ```bash
-  gitleaks dir ~/termux-dotfiles
-  gitleaks git ~/termux-dotfiles
+  gitleaks dir .
+  gitleaks git .
   ```
 
 ---

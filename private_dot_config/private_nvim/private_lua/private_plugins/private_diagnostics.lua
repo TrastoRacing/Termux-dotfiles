@@ -3,7 +3,7 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       diagnostics = {
-        -- 100% native Neovim 0.13 diagnostics (wrapped virtual_lines, source labels, CursorHold debounce)
+        -- Show diagnostics via built-in virtual_lines on the current line
         virtual_text = false,
         virtual_lines = {
           current_line = true,

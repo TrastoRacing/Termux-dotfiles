@@ -133,10 +133,12 @@ From **Normal Mode**:
 - `<Space> uk`: Toggle secret masking on `.env*`, `wrangler.toml`, and `.dev.vars` (`cloak.nvim`).
 - `<Space> sz`: Fuzzy-pick and live-edit Chezmoi-managed dotfiles (`chezmoi.nvim`).
 - `<Space> fS`: Browse and attach to live Neovim instances (`:FzfLua serverlist`).
-- `Q` / `zq{motion}` / `q=` / `]C` / `g Ctrl + a`: Native Neovim 0.13 multicursors (`Esc` in Normal mode clears active cursors without conflicting with `Ctrl + l`; `gQ` restores the previous cursor session).
-- `<Space> uu`: Toggle Neovim 0.12+ built-in textual `:Undotree`.
-- `<Space> qr` / `ZR`: Restart Neovim preserving windows and buffers (`:restart`); `<Space> qR` runs a clean `:restart!`.
-- `il` / `al`, `v ]N` / `v [N`, `z=` via `fzf-lua`, `:edit .` (`dir.lua` / `zip.lua`), `:bcd`, `:connect ssh://`, `:detach!`, `:log`, `:uptime`, and real-time `autoread`.
+- `Q` / `zq{motion}` / `q=` / `]C` / `g Ctrl + a`: Built-in multicursors (`Esc` in Normal mode clears active cursors; `gQ` restores the previous session).
+- `<Space> uu`: Toggle built-in `:Undotree`.
+- `<Space> qr` / `ZR`: Restart Neovim keeping open windows and buffers (`:restart`); `<Space> qR` runs a clean `:restart!`.
+- `il` / `al`: Select current line (excluding whitespace) or entire buffer; `v ]N` / `v [N` expands selection to sibling Treesitter nodes.
+- `:edit .` / `:bcd`: Built-in directory and `.zip` browser (`dir.lua` / `zip.lua`) and buffer-local working directory.
+- `:connect ssh://` / `:detach!`: Remote SSH sessions and detachable UI mode (`z=` also uses `fzf-lua`).
 
 ### Yazi File Manager Integration
 

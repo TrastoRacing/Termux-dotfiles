@@ -56,7 +56,7 @@ git config --file ~/.gitconfig user.email "your.email@example.com"
 | **Neovim & LazyVim** | Code Editor / IDE | Tokyo Night Moon on Neovim 0.13+, native `virtual_lines` diagnostics & multicursors, `smart-splits` Tmux bridge, `quicker`, `cloak`, `yanky`, `chezmoi`, touch minimap, auto-save, and Lazygit. |
 | **Yazi** | File Manager | Asynchronous TUI file manager with image, PDF, and video previews, plus Android clipboard sync. |
 | **Mise** | Polyglot Runtime Manager | High-performance Rust manager replacing `nvm`/`pyenv`/`asdf` for instant project-level toolchain switching. |
-| **Modern CLI Stack** | Productivity Utilities | `fzf`, `fd`, `ripgrep`, `bat`, `eza`, `zoxide`, `bottom`, `atuin`, `duf`, `tealdeer`, and `lazygit`. |
+| **Modern CLI Stack** | Productivity Utilities | `fzf`, `fd`, `ripgrep`, `bat`, `eza`, `zoxide`, `bottom`, `atuin`, `duf`, `tealdeer`, `gitleaks`, and `lazygit`. |
 
 ---
 
@@ -65,7 +65,7 @@ git config --file ~/.gitconfig user.email "your.email@example.com"
 Standard desktop dotfiles frequently run into compatibility limitations on Android tablets due to OS-level interception of modifier keys like `AltGr`. This configuration addresses those pain points:
 
 - **Keyboard Splits in Tmux:** Primary vertical splits are bound to `Ctrl + a` followed by `v`, and horizontal splits to `Ctrl + a` followed by `s` or `-`, eliminating reliance on fragile `AltGr` symbol keys.
-- **Direct Pane Navigation:** Move between splits without pressing a prefix key using `Alt + Arrow keys`.
+- **Direct Pane Navigation:** Move across Neovim splits and Tmux panes without a prefix using `Ctrl + h/j/k/l` (`smart-splits.nvim`), or jump between Tmux panes with `Alt + Arrow keys`.
 - **Trackpad and Mouse Integration:** Global mouse mode is active (`set -g mouse on`), allowing single-tap pane focusing, border dragging to resize splits, and two-finger scrolling for history buffers.
 - **Touch-Enabled Code Minimap:** Floating code overview powered by `neominimap.nvim` with Braille pattern rendering and touch support — tap anywhere on the minimap to instantly jump to that line without manual scrolling.
 - **Native Android Clipboard Bridge:** Seamless interoperability with Android system clipboards via `termux-clipboard-set` and `termux-open`. Holding `Shift` bypasses terminal mouse capture for native text selection.
