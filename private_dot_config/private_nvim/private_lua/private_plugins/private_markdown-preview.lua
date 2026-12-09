@@ -4,7 +4,11 @@ return {
     cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
     ft = { "markdown" },
     build = function()
-      vim.fn.system("cd " .. vim.fn.expand("~/.local/share/nvim/lazy/markdown-preview.nvim/app") .. " && npx --yes yarn install --frozen-lockfile")
+      vim.fn.system(
+        "cd "
+          .. vim.fn.expand("~/.local/share/nvim/lazy/markdown-preview.nvim/app")
+          .. " && npx --yes yarn install --frozen-lockfile"
+      )
     end,
     init = function()
       vim.g.mkdp_filetypes = { "markdown" }

@@ -121,9 +121,9 @@ From **Normal Mode**:
 - `<Space> cf`: Format active buffer with configured formatter (Prettier, Stylua, Shfmt).
 - `<Space> xx`: Open Trouble diagnostics panel (shows workspace errors and warnings).
 - `<Space> xq` / `<Space> xl`: Toggle editable Quickfix / Location List with expandable context (`>` / `<`) via `quicker.nvim`.
-- `[d` / `]d`: Jump to previous / next diagnostic error (clean cursor-line inline rendering via `tiny-inline-diagnostic.nvim`).
+- `[d` / `]d`: Jump to previous / next diagnostic error (rendered natively via Neovim 0.13 `virtual_lines` with wrapping and source labels on the cursor line).
 
-### Tmux Bridge, Productivity & Neovim 0.12 Built-ins
+### Tmux Bridge, Productivity & Neovim 0.13 Built-ins
 
 - `Ctrl + h / j / k / l`: Seamlessly navigate between Neovim splits and Tmux panes (`smart-splits.nvim` + `backend-tmux`).
 - `Alt + Shift + H / J / K / L`: Seamlessly resize Neovim splits or Tmux panes.
@@ -132,8 +132,11 @@ From **Normal Mode**:
 - `<Space> p` and `[y` / `]y`: Open yank history and cycle pasted entries (`yanky.nvim`).
 - `<Space> uk`: Toggle secret masking on `.env*`, `wrangler.toml`, and `.dev.vars` (`cloak.nvim`).
 - `<Space> sz`: Fuzzy-pick and live-edit Chezmoi-managed dotfiles (`chezmoi.nvim`).
-- `<Space> uu`: Toggle Neovim 0.12 built-in textual `:Undotree`.
-- `<Space> qr`: Restart Neovim in place via Neovim 0.12 native `:restart`.
+- `<Space> fS`: Browse and attach to live Neovim instances (`:FzfLua serverlist`).
+- `Q` / `zq{motion}` / `q=` / `]C` / `g Ctrl + a`: Native Neovim 0.13 multicursors (`Esc` in Normal mode clears active cursors without conflicting with `Ctrl + l`; `gQ` restores the previous cursor session).
+- `<Space> uu`: Toggle Neovim 0.12+ built-in textual `:Undotree`.
+- `<Space> qr` / `ZR`: Restart Neovim preserving windows and buffers (`:restart`); `<Space> qR` runs a clean `:restart!`.
+- `il` / `al`, `v ]N` / `v [N`, `z=` via `fzf-lua`, `:edit .` (`dir.lua` / `zip.lua`), `:bcd`, `:connect ssh://`, `:detach!`, `:log`, `:uptime`, and real-time `autoread`.
 
 ### Yazi File Manager Integration
 

@@ -15,7 +15,7 @@ return {
         at_edge = "wrap",
       },
       ignored_buftypes = { "nofile", "quickfix", "prompt" },
-      ignored_filetypes = { "neo-tree", "yazi", "neominimap", "qf" },
+      ignored_filetypes = { "directory", "neo-tree", "yazi", "neominimap", "nvim-undotree", "qf" },
     },
     keys = {
       -- Seamless navigation across Neovim splits and Tmux panes

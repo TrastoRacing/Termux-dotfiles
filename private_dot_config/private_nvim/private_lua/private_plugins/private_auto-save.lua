@@ -5,20 +5,17 @@ return {
     event = { "InsertLeave", "TextChanged" },
     opts = {
       enabled = true,
-      execution_message = {
-        message = function()
-          return "" -- Silent to avoid distracting notification popups
-        end,
-      },
       trigger_events = {
-        immediate_save = { "BufLeave", "FocusLost" },
+        immediate_save = { "BufLeave", "FocusLost", "QuitPre", "VimSuspend" },
         defer_save = { "InsertLeave", "TextChanged" },
         cancel_deferred_save = { "InsertEnter" },
       },
       condition = function(buf)
-        local fn = vim.fn
-        local buftype = fn.getbufvar(buf, "&buftype")
-        if buftype ~= "" then
+        local bo = vim.bo[buf]
+        if bo.buftype ~= "" or not bo.modifiable or vim.api.nvim_buf_get_name(buf) == "" then
+          return false
+        end
+        if vim.tbl_contains({ "directory", "gitcommit", "gitrebase" }, bo.filetype) then
           return false
         end
         return true
