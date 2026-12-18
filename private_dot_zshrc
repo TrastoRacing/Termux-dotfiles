@@ -61,8 +61,8 @@ if command -v fzf >/dev/null 2>&1; then
     # Load official shell integration (key bindings & completion)
     eval "$(fzf --zsh)"
 
-    # Default FZF UI options (optimized for mobile/terminal)
-    export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --inline-info"
+    # Default FZF UI options (centered popup inside Tmux; inline 40% outside Tmux)
+    export FZF_DEFAULT_OPTS="--height 40% --tmux center,85%,75% --layout=reverse --border --inline-info"
 
     # Integrate FD with FZF (faster search, respects .gitignore, includes hidden files)
     if command -v fd >/dev/null 2>&1; then
@@ -89,19 +89,100 @@ if command -v fzf >/dev/null 2>&1; then
 fi
 
 # -----------------------------------------------------------------------------
-# 7. Ripgrep (rg) Interactive Search (rg + fzf + bat)
+# 7. Ripgrep (rg) + FZF Helpers (rgi, vf, fo, fgb, fgl, ftldr)
 # -----------------------------------------------------------------------------
-# Search file content interactively, preview matches with bat, jump or copy
+# Interactive search with rg + fzf + bat: Enter opens nvim +line; Ctrl-Y copies file:line
 if command -v rg >/dev/null 2>&1 && command -v fzf >/dev/null 2>&1; then
     rgi() {
         local initial_query="${*:-}"
         local rg_prefix="rg --column --line-number --no-heading --color=always --smart-case "
-        fzf --ansi --disabled --query "$initial_query" \
+        local -a fzf_extra=()
+        if command -v termux-clipboard-set >/dev/null 2>&1; then
+            fzf_extra+=(--bind "ctrl-y:execute-silent(printf '%s:%s' {1} {2} | termux-clipboard-set)+abort")
+            fzf_extra+=(--header "Enter: open in nvim | Ctrl-Y: copy file:line")
+        else
+            fzf_extra+=(--header "Enter: open in nvim")
+        fi
+        local match file rest line
+        match=$(fzf --ansi --disabled --query "$initial_query" \
             --bind "start:reload:$rg_prefix {q}" \
             --bind "change:reload:$rg_prefix {q}" \
             --delimiter : \
-            --preview "bat --color=always --highlight-line {2} {1} 2>/dev/null" \
-            --preview-window "up,60%,border-bottom,+{2}+3/3,~3"
+            "${fzf_extra[@]}" \
+            --preview "bat --color=always --highlight-line {2} {1} 2>/dev/null || sed -n '1,120p' {1}" \
+            --preview-window "up,60%,border-bottom,+{2}+3/3,~3") || return 0
+        file="${match%%:*}"
+        rest="${match#*:}"
+        line="${rest%%:*}"
+        if [[ -n "$file" && "$line" == <-> ]]; then
+            nvim "+${line}" "$file"
+        elif [[ -n "$file" ]]; then
+            nvim "$file"
+        fi
+    }
+fi
+
+# Multi-select file picker (Tab) to open files directly in Neovim
+if command -v fd >/dev/null 2>&1 && command -v fzf >/dev/null 2>&1 && command -v nvim >/dev/null 2>&1; then
+    vf() {
+        local sel
+        sel=$(fd --type f --hidden --follow --exclude .git | fzf -m --query "${*:-}" \
+            --preview "bat -n --color=always --line-range :500 {} 2>/dev/null || cat {}") || return 0
+        local -a files=("${(@f)sel}")
+        (( ${#files[@]} > 0 )) && nvim "${files[@]}"
+    }
+fi
+
+# Open file with default Android app (Termux equivalent of xdg-open)
+if command -v fd >/dev/null 2>&1 && command -v fzf >/dev/null 2>&1 && command -v termux-open >/dev/null 2>&1; then
+    fo() {
+        local sel
+        sel=$(fd --type f --hidden --follow --exclude .git | fzf --query "${*:-}" \
+            --preview "bat -n --color=always --line-range :200 {} 2>/dev/null || ls -lh {}") || return 0
+        [[ -n "$sel" ]] && termux-open "$sel"
+    }
+fi
+
+# Interactive Git helpers: fgb (switch branch) and fgl (commit log with delta preview)
+if command -v git >/dev/null 2>&1 && command -v fzf >/dev/null 2>&1; then
+    fgb() {
+        git rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 1
+        local branch
+        branch=$(git branch --all --sort=-committerdate --format='%(refname:short)' | grep -v '^origin/HEAD$' | \
+            fzf --query "${*:-}" --preview "git log --oneline --graph --color=always -n 20 {}") || return 0
+        [[ -n "$branch" ]] && git switch "${branch#origin/}"
+    }
+
+    fgl() {
+        git rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 1
+        local preview_cmd="git show --color=always {1}"
+        if command -v delta >/dev/null 2>&1; then
+            preview_cmd="git show --color=always {1} | delta --paging=never"
+        fi
+        local -a fzf_extra=()
+        if command -v termux-clipboard-set >/dev/null 2>&1; then
+            fzf_extra+=(--bind "ctrl-y:execute-silent(printf '%s' {1} | termux-clipboard-set)+abort")
+            fzf_extra+=(--header "Enter: view commit | Ctrl-Y: copy hash")
+        else
+            fzf_extra+=(--header "Enter: view commit")
+        fi
+        local sel hash
+        sel=$(git log --oneline --color=always --decorate | \
+            fzf --ansi --no-sort --tiebreak=index --query "${*:-}" \
+                "${fzf_extra[@]}" \
+                --preview "$preview_cmd" \
+                --preview-window "right:55%:wrap") || return 0
+        hash="${sel%% *}"
+        [[ -n "$hash" ]] && git show "$hash"
+    }
+fi
+
+# Interactive browser for offline tealdeer (tldr) pages
+if command -v tldr >/dev/null 2>&1 && command -v fzf >/dev/null 2>&1; then
+    ftldr() {
+        local cmd
+        cmd=$(tldr --list | fzf --query "${*:-}" --preview "tldr --color always {}") || return 0
+        [[ -n "$cmd" ]] && tldr "$cmd"
     }
 fi
 

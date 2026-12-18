@@ -30,7 +30,12 @@ Modern interactive shell stack built on Zsh, Oh My Posh, Rust CLI utilities, and
 | `cat <file>` | **bat** | Print syntax-highlighted content without paging. | `cat ~/.zshrc` |
 | `batp <file>` | **bat** | Open file with interactive pager and line numbers. | `batp large_log.txt` |
 | `rg <query>` | **ripgrep** | Fast recursive text search across files. | `rg "alias"` |
-| `rgi [query]` | **rg + fzf + bat** | Live interactive search with synchronized line preview in `bat`. | `rgi` or `rgi HISTSIZE` |
+| `rgi [query]` | **rg + fzf + bat** | Interactive search: `Enter` opens `nvim +line`, `Ctrl + Y` copies `file:line`. | `rgi` or `rgi HISTSIZE` |
+| `vf [query]` | **fd + fzf + bat** | Multi-select file picker (`Tab`) opening directly in `nvim`. | `vf` or `vf lua` |
+| `fo [query]` | **fd + fzf + termux-open** | Open any file with its default Android application. | `fo` or `fo pdf` |
+| `fgb [query]` | **git + fzf** | Fuzzy Git branch switcher with commit log preview. | `fgb` |
+| `fgl [query]` | **git + fzf + delta** | Interactive Git commit log with `delta` diff; `Ctrl + Y` copies hash. | `fgl` |
+| `ftldr [cmd]` | **tldr + fzf** | Interactive browser for offline `tealdeer` command sheets. | `ftldr` or `ftldr docker` |
 | `df` | **duf** | Clean disk space overview formatted for Termux and internal storage. | `df` |
 | `btm` | **bottom** | Real-time system monitor (CPU cores, RAM, network, processes). | `btm` or `bottom` |
 | `mise` | **mise** | Polyglot runtime and environment manager (Node, Python, Bun). | `mise use node@22` |
@@ -54,11 +59,12 @@ Modern interactive shell stack built on Zsh, Oh My Posh, Rust CLI utilities, and
 
 Zoxide tracks directory visit frequency and recency ("frecency"). You do not need to type long absolute paths. After navigating once via `cd`, you can jump back with `z <folder_snippet>`. Running `zi` launches an interactive selector using FZF.
 
-### FZF & FD (Fuzzy Finding)
+### FZF & FD (Fuzzy Finding & Tmux Popups)
 
-- Configured with `--height 40% --layout=reverse` to preserve screen real estate on mobile devices.
+- Outside Tmux it renders in the bottom 40% (`--height 40% --layout=reverse`); **inside Tmux** it opens automatically as a centered floating popup (`--tmux center,85%,75%`).
 - Uses `fd` instead of standard `find` to automatically ignore `.git` directories and respect `.gitignore` rules.
 - File previews leverage `bat` with line ranges; directory previews display an `eza` tree.
+- Productive shell helpers: `rgi` (jump to `nvim +line` on `Enter`, copy `file:line` on `Ctrl + Y`), `vf` (multi-file `nvim` picker), `fo` (Android `termux-open`), `fgb`/`fgl` (branch & commit browser with `delta`), and `ftldr` (`tealdeer` browser).
 
 ### Bat & Eza
 

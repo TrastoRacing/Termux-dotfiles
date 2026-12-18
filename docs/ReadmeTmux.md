@@ -63,6 +63,7 @@ Tmux commands require pressing the prefix key combination before the command key
 | **Select Window by Index** | `Ctrl + a` then `1`, `2`, `3`... |
 | **Rename Current Window** | `Ctrl + a` then `,` |
 | **Interactive Window List** | `Ctrl + a` then `w` |
+| **Fuzzy Session/Window Popup (`fzf`)** | `Ctrl + a` then `f` |
 
 ---
 
