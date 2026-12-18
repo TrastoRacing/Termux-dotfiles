@@ -21,6 +21,9 @@
 # CLI tokens, API keys and secrets
 *dot_config/gh*
 *dot_config/private_gh*
+*dot_config/sops*
+*dot_config/private_sops*
+*sops/age*
 *dot_atuin*
 *hosts.yml
 *history.db*

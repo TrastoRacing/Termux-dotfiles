@@ -118,6 +118,7 @@ return {
     "ph1losof/ecolog.nvim",
     branch = "v1",
     event = "VeryLazy",
+    cmd = { "EcologSelect", "EcologPeek", "EcologGoto", "EcologRefresh" },
     opts = {
       env_file_patterns = { ".env", ".env.*", "*.env" },
       load_shell = false,

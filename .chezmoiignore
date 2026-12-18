@@ -13,6 +13,8 @@ assets/**
 .gnupg/**
 .config/gh
 .config/gh/**
+.config/sops
+.config/sops/**
 .atuin
 .atuin/**
 .gemini
