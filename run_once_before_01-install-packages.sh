@@ -72,6 +72,17 @@ TERMUX_PKGS=(
     maven
     gradle
     kotlin
+    helm
+    helm-ls
+    kubectl
+    k9s
+    kubecolor
+    sops
+    age
+    libyaml
+    libffi
+    python-cryptography
+    python-rpds-py
 )
 
 MISSING_PKGS=()

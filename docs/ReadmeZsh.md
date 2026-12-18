@@ -39,6 +39,10 @@ Modern interactive shell stack built on Zsh, Oh My Posh, Rust CLI utilities, and
 | `ta` / `tls` | **tmux** | Attach to or create `main` session, list sessions. | `ta` or `tls` |
 | `tldr <command>` | **tealdeer** | Practical command cheat sheet with real-world examples in sub-second time. | `tldr tar` |
 | `git diff` | **delta** | Side-by-side or unified syntax-highlighted diffs in terminal and Lazygit. | `git diff` or `lazygit` |
+| `k` / `kubectl` | **kubecolor** | Colorized `kubectl` output with preserved Zsh completions. | `k get pods -A` |
+| `k9s` | **k9s** | Terminal UI for managing Kubernetes clusters (`e` edits in Neovim). | `k9s` |
+| `helm` | **helm** | Kubernetes chart and release manager. | `helm status my-release` |
+| `sops` / `age` | **sops + age** | Value-level encryption for YAML and `.env` files in Git. | `sops -e -i secrets.yaml` |
 | `Right Arrow` / `Tab` | **autosuggestions** | Accept ghost history suggestions. | Type prefix, press `Right Arrow`. |
 | `nvim` / `v` | **Neovim** | Modal code editor and full development environment. | `nvim` or `v file.lua` |
 
@@ -80,3 +84,9 @@ Mise is a high-performance development environment and toolchain manager written
 
 - Displays system telemetry (OS, kernel, uptime, hardware specs, memory, battery, and storage).
 - Automatically renders distribution logos without proprietary dependencies or hardcoded paths.
+
+### Kubernetes, Helm, and SOPS (`kubectl`, `k9s`, `sops` + `age`)
+
+- **`kubectl` / `k`:** aliased to `kubecolor` with Zsh completion mapped from `kubectl`.
+- **`k9s` and `helm`:** live cluster inspection and Helm chart management from terminal or inside Neovim (`<Space> kk`).
+- **`sops` and `age`:** exports `SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"` automatically when that key file is present and the variable is unset.

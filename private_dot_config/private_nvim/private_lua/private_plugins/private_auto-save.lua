@@ -15,6 +15,9 @@ return {
         if bo.buftype ~= "" or not bo.modifiable or vim.api.nvim_buf_get_name(buf) == "" then
           return false
         end
+        if vim.b[buf].sops_decrypted then
+          return false
+        end
         if vim.tbl_contains({ "directory", "gitcommit", "gitrebase" }, bo.filetype) then
           return false
         end

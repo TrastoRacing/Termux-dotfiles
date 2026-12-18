@@ -122,3 +122,52 @@ if [[ ! -x "$HOME/.local/bin/jdtls" ]]; then
         echo "[chezmoi] Warning: Failed to download Eclipse jdtls. Install manually if needed."
     fi
 fi
+
+# 10. Install dotenv-linter v4.0.0 (static musl ARM64 binary) with SHA-256 integrity check
+if [[ ! -x "$HOME/.local/bin/dotenv-linter" ]]; then
+    DL_VERSION="4.0.0"
+    DL_ARCHIVE="dotenv-linter-alpine-aarch64.tar.gz"
+    DL_SHA256="819153e4f43ce016ebd076653e611431d5207e4fa5623a83028dfca92b1c3201"
+    DL_URL="https://github.com/dotenv-linter/dotenv-linter/releases/download/v${DL_VERSION}/${DL_ARCHIVE}"
+    TMP_DIR="${TMPDIR:-/data/data/com.termux/files/usr/tmp}"
+    DL_TMP="$TMP_DIR/$DL_ARCHIVE"
+
+    echo "[chezmoi] Downloading dotenv-linter v${DL_VERSION}..."
+    mkdir -p "$HOME/.local/bin" "$TMP_DIR"
+    if curl -fsSL "$DL_URL" -o "$DL_TMP"; then
+        if echo "${DL_SHA256}  ${DL_TMP}" | sha256sum -c -; then
+            tar -xzf "$DL_TMP" -C "$HOME/.local/bin"
+            chmod +x "$HOME/.local/bin/dotenv-linter"
+            rm -f "$DL_TMP"
+            echo "[chezmoi] dotenv-linter v${DL_VERSION} verified and installed to ~/.local/bin/dotenv-linter."
+        else
+            echo "[chezmoi] Error: SHA-256 verification failed for dotenv-linter. Aborting installation." >&2
+            rm -f "$DL_TMP"
+            exit 1
+        fi
+    else
+        echo "[chezmoi] Warning: Failed to download dotenv-linter. Install manually if needed."
+    fi
+fi
+
+# 11. Isolated Python venv for yamllint and ansible-lint inheriting Termux python-cryptography and python-rpds-py
+if command -v python3 >/dev/null 2>&1 && { [[ ! -x "$HOME/.local/bin/yamllint" ]] || [[ ! -x "$HOME/.local/bin/ansible-lint" ]]; }; then
+    DEVOPS_VENV="$HOME/.local/share/devops-venv"
+    echo "[chezmoi] Provisioning Python venv for yamllint and ansible-lint..."
+    if [[ ! -d "$DEVOPS_VENV" ]]; then
+        python3 -m venv --system-site-packages "$DEVOPS_VENV"
+    fi
+    "$DEVOPS_VENV/bin/pip" install --upgrade pip
+    "$DEVOPS_VENV/bin/pip" install yamllint ansible-lint
+    mkdir -p "$HOME/.local/bin"
+    ln -sf "$DEVOPS_VENV/bin/yamllint" "$HOME/.local/bin/yamllint"
+    # Wrapper prevents ansible-lint "PATH altered" warning when invoked outside the venv
+    rm -f "$HOME/.local/bin/ansible-lint"
+    cat > "$HOME/.local/bin/ansible-lint" <<EOF
+#!/data/data/com.termux/files/usr/bin/bash
+export PATH="$DEVOPS_VENV/bin:\$PATH"
+exec "$DEVOPS_VENV/bin/ansible-lint" "\$@"
+EOF
+    chmod 755 "$HOME/.local/bin/ansible-lint"
+    echo "[chezmoi] yamllint and ansible-lint linked into ~/.local/bin/."
+fi

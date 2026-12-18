@@ -171,6 +171,24 @@ Configured via official LazyVim extras (`dap.core`, `lang.java`, and `lang.kotli
   - `<Space> du` / `de`: Toggle DAP UI / evaluate expression.
 - **Wrapper note on Termux:** for projects containing `./gradlew` or `./mvnw`, run `termux-fix-shebang gradlew` so Android resolves the `#!/usr/bin/env` shebang.
 
+### DevOps, Cloud & Secrets Stack (YAML, Docker Compose, .env, K8s/Helm, Ansible, SOPS)
+
+Configured via `lua/plugins/devops.lua`, `lua/config/sops.lua`, the official `lang.helm` LazyVim extra, and verified open-source CLI/LSP tools:
+
+- **YAML (`yamlls` + `yamllint`):** global ruleset in `~/.config/yamllint/config` wired into `nvim-lint` (automatically overridden when a repository provides its own `.yamllint`).
+- **Docker & Docker Compose (`dockerls` + `docker-compose-langserver` + `hadolint`):** explicit `yaml.docker-compose` filetype mapping for `docker-compose*.yml` and `compose*.yml` files, enabling service/port/volume completion alongside SchemaStore validation.
+- **`.env` Workflows (`dotenv-linter` + `cloak.nvim` + `ecolog.nvim`):** `.env` and `.env.*` map to `dotenv` (Bash Treesitter highlighting + `dotenv-linter` checks without false-positive `shellcheck` warnings). `cloak.nvim` masks buffer values (`<Space> uk`) while `ecolog.nvim` feeds `blink.cmp` variable completions with completion-menu shelter masking.
+  - `<Space> ce`: Select active `.env` file (`:EcologSelect`).
+  - `<Space> cE`: Peek environment variable value under cursor (`:EcologPeek`).
+- **Kubernetes & Helm (`helm_ls` + `schema-companion.nvim` + `k9s`):** automatic Kubernetes and CRD schema matching for `yamlls` and `helm_ls`, plus integrated `k9s` launcher.
+  - `<Space> cy`: Manually select a YAML/Kubernetes schema for the current buffer.
+  - `<Space> cY`: Choose from automatically matched schemas (K8s/CRDs).
+  - `<Space> kk`: Open floating `k9s` terminal.
+- **Ansible (`ansiblels` + `ansible-lint` + `nvim-ansible`):** detects `playbooks/*.yml` and root `site.yml` (when `ansible.cfg` or `.ansible-lint` is present); `<Space> ta` runs the active playbook or role.
+- **In-memory SOPS/age Editing (`sops` + `age`):** edits encrypted files without leaking plaintext to `swapfile`, `undofile`, or `auto-save.nvim`.
+  - `<Space> ks`: Decrypt buffer in memory (`:SopsDecrypt`); writing via `:w` re-encrypts ciphertext back to disk.
+  - `<Space> kS`: Encrypt current buffer and write ciphertext to disk (`:SopsEncrypt`).
+
 ---
 
 ## 7. Touch and Mouse Interactions

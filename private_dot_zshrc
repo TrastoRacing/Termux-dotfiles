@@ -7,6 +7,12 @@ export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
 if [[ -z "${JAVA_HOME:-}" ]] && [[ -d "${PREFIX:-/data/data/com.termux/files/usr}/lib/jvm/java-21-openjdk" ]]; then
     export JAVA_HOME="${PREFIX:-/data/data/com.termux/files/usr}/lib/jvm/java-21-openjdk"
 fi
+if [[ -z "${SOPS_AGE_KEY_FILE:-}" ]] && [[ -f "$HOME/.config/sops/age/keys.txt" ]]; then
+    export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
+fi
+if [[ -z "${XDG_RUNTIME_DIR:-}" ]]; then
+    export XDG_RUNTIME_DIR="${TMPDIR:-${PREFIX:-/data/data/com.termux/files/usr}/tmp}"
+fi
 
 # -----------------------------------------------------------------------------
 # 2. History Configuration
@@ -226,7 +232,18 @@ if command -v atuin >/dev/null 2>&1; then
 fi
 
 # -----------------------------------------------------------------------------
-# 18. Zsh Autosuggestions (Fish-like suggestion from history)
+# 18. Kubernetes (kubecolor / kubectl)
+# -----------------------------------------------------------------------------
+if command -v kubecolor >/dev/null 2>&1 && command -v kubectl >/dev/null 2>&1; then
+    alias kubectl="kubecolor"
+    alias k="kubecolor"
+    compdef kubecolor=kubectl 2>/dev/null || true
+elif command -v kubectl >/dev/null 2>&1; then
+    alias k="kubectl"
+fi
+
+# -----------------------------------------------------------------------------
+# 19. Zsh Autosuggestions (Fish-like suggestion from history)
 # -----------------------------------------------------------------------------
 if [[ -f "$HOME/.zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
     # Resaltado sutil en gris Tokyo Night (#565f89)
@@ -236,7 +253,7 @@ if [[ -f "$HOME/.zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; th
 fi
 
 # -----------------------------------------------------------------------------
-# 19. Zsh Syntax Highlighting (Real-time syntax validation - MUST BE LAST)
+# 20. Zsh Syntax Highlighting (Real-time syntax validation - MUST BE LAST)
 # -----------------------------------------------------------------------------
 if [[ -f "$HOME/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
     source "$HOME/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"

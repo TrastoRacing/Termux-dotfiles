@@ -13,6 +13,11 @@ vim.o.exrc = true
 vim.o.scrolloffpad = 1
 vim.opt.shortmess:append("u")
 
+-- plenary.curl uses XDG_RUNTIME_DIR or /tmp (missing on Android/Termux)
+if not vim.env.XDG_RUNTIME_DIR then
+  vim.env.XDG_RUNTIME_DIR = vim.env.TMPDIR or ((vim.env.PREFIX or "/data/data/com.termux/files/usr") .. "/tmp")
+end
+
 -- Direct Android/Termux clipboard bridge (avoids probing X11/Wayland providers)
 if
   not vim.env.SSH_CONNECTION
