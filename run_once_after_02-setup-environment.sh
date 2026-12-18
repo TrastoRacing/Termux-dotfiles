@@ -61,8 +61,8 @@ fi
 
 # 7. Install bottom (btm) official Android aarch64 binary (pinned with SHA-256 integrity check)
 if [[ ! -x "$HOME/.local/bin/btm" ]]; then
-    BTM_VERSION="0.14.9"
-    BTM_SHA256="ab0962167505b8a56d7852952e17f1afeeb83f79ca21b5509ff0ba98c6ac4da1"
+    BTM_VERSION="0.15.0"
+    BTM_SHA256="2cbf2ccc0ee85e826b40d453ff5a41192ee20f0b0d772ca526153cb5551ac75a"
     BTM_URL="https://github.com/ClementTsang/bottom/releases/download/${BTM_VERSION}/bottom_aarch64-linux-android.tar.gz"
     TMP_DIR="${TMPDIR:-/data/data/com.termux/files/usr/tmp}"
     BTM_ARCHIVE="$TMP_DIR/bottom-${BTM_VERSION}.tar.gz"

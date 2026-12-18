@@ -105,21 +105,21 @@ fi
 # Pinned to tested stable versions for deterministic supply-chain security
 if command -v npm >/dev/null 2>&1; then
     declare -A NPM_BINS=(
-        ["@angular/language-server@22.2.3"]="ngserver"
+        ["@angular/language-server@22.3.4"]="ngserver"
         ["@ansible/ansible-language-server@26.6.0"]="ansible-language-server"
-        ["@astrojs/language-server@2.17.2"]="astro-ls"
+        ["@astrojs/language-server@2.17.4"]="astro-ls"
         ["@microsoft/compose-language-service@1.0.0"]="docker-compose-langserver"
-        ["@olrtg/emmet-language-server@2.8.0"]="emmet-language-server"
+        ["@olrtg/emmet-language-server@2.8.1"]="emmet-language-server"
         ["@vtsls/language-server@0.3.0"]="vtsls"
         ["bash-language-server@5.8.1"]="bash-language-server"
         ["dockerfile-language-server-nodejs@0.15.0"]="docker-langserver"
         ["markdown-toc@1.2.0"]="markdown-toc"
-        ["markdownlint-cli2@0.23.3"]="markdownlint-cli2"
-        ["prettier@3.9.10"]="prettier"
+        ["markdownlint-cli2@0.25.0"]="markdownlint-cli2"
+        ["prettier@3.10.3"]="prettier"
         ["pyright@1.1.414"]="pyright"
-        ["typescript@7.0.2"]="tsc"
+        ["typescript@7.1.2"]="tsc"
         ["vscode-langservers-extracted@4.10.0"]="vscode-html-language-server"
-        ["yaml-language-server@1.25.0"]="yaml-language-server"
+        ["yaml-language-server@2.0.0"]="yaml-language-server"
     )
 
     MISSING_NPM=()
