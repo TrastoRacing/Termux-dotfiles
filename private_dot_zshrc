@@ -4,6 +4,9 @@
 # 1. Environment & PATH
 # -----------------------------------------------------------------------------
 export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
+if [[ -z "${JAVA_HOME:-}" ]] && [[ -d "${PREFIX:-/data/data/com.termux/files/usr}/lib/jvm/java-21-openjdk" ]]; then
+    export JAVA_HOME="${PREFIX:-/data/data/com.termux/files/usr}/lib/jvm/java-21-openjdk"
+fi
 
 # -----------------------------------------------------------------------------
 # 2. History Configuration

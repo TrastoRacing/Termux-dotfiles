@@ -155,6 +155,22 @@ From **Normal Mode**:
 - `<Space> nr`: Force refresh the minimap buffer.
 - **Touch Navigation:** Tap directly on any section of the floating minimap to instantly warp the cursor to that line in the active buffer.
 
+### Java, Kotlin, and Debugging (Open-Source Stack)
+
+Configured via official LazyVim extras (`dap.core`, `lang.java`, and `lang.kotlin`) plus `lua/plugins/java-kotlin.lua` on native `openjdk-21` (pure JVM, no glibc wrappers or paid licenses), with `-Xms128m -Xmx1G` heap caps tuned for Android tablets:
+
+- **Java (`nvim-jdtls` + Eclipse `jdtls` `1.61.0` + `lombok`):** provisioned into `~/.local/share/jdtls` and symlinked at `~/.local/bin/jdtls` from a permanent Eclipse milestone (avoids Mason's expired snapshot URL and stays compatible with Java 21 LTS). Includes Fernflower decompilation, inlay hints, `java-debug-adapter`, and `java-test` (JUnit / TestNG).
+  - `<Space> co`: Organize imports.
+  - `<Space> cxv` / `cxc` / `cxm`: Extract variable, constant, or method (Normal/Visual mode).
+  - `<Space> cgs` / `cgS`: Go to super implementation / related tests or subjects.
+  - `<Space> tt` / `tr` / `tT`: Run test class / nearest test method / pick test.
+- **Kotlin (`kotlin-language-server` + `ktlint` + `kotlin-debug-adapter`):** managed via Mason; `ktlint` provides both linting (`nvim-lint`) and formatting (`conform.nvim`).
+- **Debugging (`nvim-dap` + `nvim-dap-ui`):**
+  - `<Space> db` / `dB`: Toggle breakpoint / conditional breakpoint.
+  - `<Space> dc` / `dO` / `di` / `do` / `dt`: Start or continue / step over / step into / step out / terminate session.
+  - `<Space> du` / `de`: Toggle DAP UI / evaluate expression.
+- **Wrapper note on Termux:** for projects containing `./gradlew` or `./mvnw`, run `termux-fix-shebang gradlew` so Android resolves the `#!/usr/bin/env` shebang.
+
 ---
 
 ## 7. Touch and Mouse Interactions

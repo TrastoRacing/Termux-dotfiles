@@ -67,6 +67,11 @@ TERMUX_PKGS=(
     gzip
     xz-utils
     zstd
+    openjdk-21
+    openjdk-21-source
+    maven
+    gradle
+    kotlin
 )
 
 MISSING_PKGS=()

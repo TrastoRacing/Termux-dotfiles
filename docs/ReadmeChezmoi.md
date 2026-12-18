@@ -13,12 +13,12 @@ Automated configuration management and provisioning workflow powered by [chezmoi
 | **Tmux** | `~/.tmux.conf` | `private_dot_tmux.conf` | Terminal multiplexer, session persistence against Android background process termination, and mouse/touch navigation. |
 | **Oh My Posh** | `~/.config/oh-my-posh/...` | `private_dot_config/private_oh-my-posh/...` | Self-contained Powerlevel10k Classic prompt theme configuration. |
 | **Fastfetch** | `~/.config/fastfetch/` | `private_dot_config/private_fastfetch/` | System information display configuration with automatic OS logo detection. |
-| **Neovim / LazyVim** | `~/.config/nvim/` | `private_dot_config/private_nvim/` | LazyVim on Neovim 0.13+, extras (`chezmoi`, `dot`, `yanky`, `inc-rename`, `mini-move`), native `virtual_lines` diagnostics (`diagnostics.lua`), plugins (`auto-save`, `cloak`, `diffview`, `emmet`, `markdown-preview`, `markdownlint`, `mason`, `mini-splitjoin`, `neominimap`, `quicker`, `smart-splits`, `yazi`), and locks. |
+| **Neovim / LazyVim** | `~/.config/nvim/` | `private_dot_config/private_nvim/` | LazyVim on Neovim 0.13+, extras (`chezmoi`, `dap.core`, `dot`, `lang.java`, `lang.kotlin`, `yanky`, `inc-rename`, `mini-move`), native `virtual_lines` diagnostics (`diagnostics.lua`), plugins (`auto-save`, `cloak`, `diffview`, `emmet`, `java-kotlin`, `markdown-preview`, `markdownlint`, `mason`, `mini-splitjoin`, `neominimap`, `quicker`, `smart-splits`, `yazi`), and locks. |
 | **Markdownlint** | `~/.markdownlint.json` | `private_dot_markdownlint.json` | Global markdownlint configuration tuned for technical documentation. |
 | **Termux UI** | `~/.termux/` and `~/.hushlogin` | `private_dot_termux/` | MesloLGS Nerd Font (`font.ttf`), Tokyo Night Moon color scheme (`colors.properties`), and silent MOTD startup. |
 | **CLI Utilities** | `~/.config/` | `private_dot_config/...` | Tokyo Night configurations for Bottom (`btm`), Atuin, Tealdeer (`tldr`), Lazygit, and Htop. |
 | **Documentation** | `~/docs/` | `docs/` | Comprehensive technical manuals (`ReadmeTmux.md`, `ReadmeYazi.md`, `ReadmeZsh.md`, `ReadmeNeovim.md`, `ReadmeChezmoi.md`). |
-| **Provisioning** | Lifecycle scripts | `run_once_*.sh` | Automated, unattended installer for packages, Node.js LSPs, plugins, and binary tools. |
+| **Provisioning** | Lifecycle scripts | `run_once_*.sh` | Automated, unattended installer for packages (`openjdk-21`, `maven`, `gradle`, `kotlin`), Node.js LSPs, Eclipse `jdtls` + `lombok.jar`, plugins, and binary tools. |
 
 ---
 

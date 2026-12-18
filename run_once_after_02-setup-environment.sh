@@ -91,3 +91,34 @@ if command -v atuin >/dev/null 2>&1 && [[ ! -f "$HOME/.atuin/data/key" ]] && [[ 
     chmod 600 "$HOME/.atuin/data/key"
     echo "[chezmoi] Generated local encryption key for Atuin."
 fi
+
+# 9. Install Eclipse jdtls (JDK 21 compatible milestone) and lombok.jar with SHA-256 integrity check
+if [[ ! -x "$HOME/.local/bin/jdtls" ]]; then
+    JDTLS_VERSION="1.61.0"
+    JDTLS_ARCHIVE="jdt-language-server-1.61.0-202609031315.tar.gz"
+    JDTLS_SHA256="338e7e73d61836651ba2453919a0d34fa763eb4e7c03342092309bffb8934c64"
+    JDTLS_URL="https://download.eclipse.org/jdtls/milestones/${JDTLS_VERSION}/${JDTLS_ARCHIVE}"
+    LOMBOK_SHA256="85477a4655ebb2c074a9099cfb749be454449fee564d4282610df1b85f7c508b"
+    LOMBOK_URL="https://projectlombok.org/downloads/lombok.jar"
+    TMP_DIR="${TMPDIR:-/data/data/com.termux/files/usr/tmp}"
+    JDTLS_TMP="$TMP_DIR/$JDTLS_ARCHIVE"
+
+    echo "[chezmoi] Downloading Eclipse jdtls v${JDTLS_VERSION} and lombok.jar..."
+    mkdir -p "$HOME/.local/share/jdtls" "$HOME/.local/bin" "$TMP_DIR"
+    if curl -fsSL "$JDTLS_URL" -o "$JDTLS_TMP" && curl -fsSL "$LOMBOK_URL" -o "$HOME/.local/share/jdtls/lombok.jar"; then
+        if echo "${JDTLS_SHA256}  ${JDTLS_TMP}" | sha256sum -c - \
+            && echo "${LOMBOK_SHA256}  $HOME/.local/share/jdtls/lombok.jar" | sha256sum -c -; then
+            tar -xzf "$JDTLS_TMP" -C "$HOME/.local/share/jdtls"
+            chmod +x "$HOME/.local/share/jdtls/bin/jdtls"
+            ln -sf "$HOME/.local/share/jdtls/bin/jdtls" "$HOME/.local/bin/jdtls"
+            rm -f "$JDTLS_TMP"
+            echo "[chezmoi] Eclipse jdtls v${JDTLS_VERSION} verified and installed to ~/.local/share/jdtls."
+        else
+            echo "[chezmoi] Error: SHA-256 verification failed for jdtls or lombok.jar. Aborting installation." >&2
+            rm -f "$JDTLS_TMP" "$HOME/.local/share/jdtls/lombok.jar"
+            exit 1
+        fi
+    else
+        echo "[chezmoi] Warning: Failed to download Eclipse jdtls. Install manually if needed."
+    fi
+fi
