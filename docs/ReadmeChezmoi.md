@@ -83,14 +83,26 @@ chezmoi apply
 
 ## 4. Fresh Installation on a New Device
 
-To reproduce the entire setup on a clean Termux installation:
+To reproduce the entire setup on a clean Termux installation (F-Droid or GitHub Releases, Android `aarch64`) without GitHub credentials:
 
 ```bash
+pkg update -y && pkg upgrade -y
 pkg install -y git chezmoi
-chezmoi init --apply TrastoRacing/Termux-dotfiles
+chezmoi init --apply https://github.com/TrastoRacing/Termux-dotfiles.git
+```
+
+To clone into an independent local repository detached from upstream:
+
+```bash
+pkg update -y && pkg upgrade -y
+pkg install -y git chezmoi
+git clone https://github.com/TrastoRacing/Termux-dotfiles.git ~/.local/share/chezmoi
+git -C ~/.local/share/chezmoi remote remove origin
+chezmoi apply
 ```
 
 The lifecycle scripts execute automatically during initialization:
 
-1. `run_once_before_01-install-packages.sh`: Installs native Termux packages and global Node.js language servers.
-2. `run_once_after_02-setup-environment.sh`: Configures Zsh as default shell, reloads Termux styling (Nerd Font deployed by chezmoi), clones pinned Zsh plugins, downloads and verifies `bottom` (btm), generates a local Atuin encryption key, and restores LazyVim plugins.
+1. `run_once_before_01-install-packages.sh`: Installs native Termux packages (including `openssl-tool`, `openjdk-21`, and DevOps CLIs) and pinned global Node.js language servers.
+2. `run_once_after_02-setup-environment.sh`: Configures Zsh as default shell, reloads Termux styling (Nerd Font deployed by chezmoi), clones pinned Zsh plugins, downloads and verifies SHA-256 checksums for `bottom`, Eclipse `jdtls` + `lombok`, and `dotenv-linter`, sets up `~/.local/share/devops-venv` (`yamllint`, `ansible-lint`), generates a local Atuin encryption key, and restores LazyVim plugins.
+3. Afterward, start Zsh (`exec zsh`), configure personal Git identity in `~/.gitconfig`, and open `nvim` once to let Mason and Treesitter finish remaining grammars and adapters.

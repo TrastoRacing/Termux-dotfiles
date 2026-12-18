@@ -47,6 +47,7 @@ TERMUX_PKGS=(
     rsync
     rclone
     openssh
+    openssl-tool
     termux-api
     termux-tools
     termux-am
@@ -107,6 +108,7 @@ if command -v npm >/dev/null 2>&1; then
         ["@angular/language-server@22.2.3"]="ngserver"
         ["@ansible/ansible-language-server@26.6.0"]="ansible-language-server"
         ["@astrojs/language-server@2.17.2"]="astro-ls"
+        ["@microsoft/compose-language-service@1.0.0"]="docker-compose-langserver"
         ["@olrtg/emmet-language-server@2.8.0"]="emmet-language-server"
         ["@vtsls/language-server@0.3.0"]="vtsls"
         ["bash-language-server@5.8.1"]="bash-language-server"

@@ -98,8 +98,9 @@ if [[ ! -x "$HOME/.local/bin/jdtls" ]]; then
     JDTLS_ARCHIVE="jdt-language-server-1.61.0-202609031315.tar.gz"
     JDTLS_SHA256="338e7e73d61836651ba2453919a0d34fa763eb4e7c03342092309bffb8934c64"
     JDTLS_URL="https://download.eclipse.org/jdtls/milestones/${JDTLS_VERSION}/${JDTLS_ARCHIVE}"
+    LOMBOK_VERSION="1.18.48"
     LOMBOK_SHA256="85477a4655ebb2c074a9099cfb749be454449fee564d4282610df1b85f7c508b"
-    LOMBOK_URL="https://projectlombok.org/downloads/lombok.jar"
+    LOMBOK_URL="https://projectlombok.org/downloads/lombok-${LOMBOK_VERSION}.jar"
     TMP_DIR="${TMPDIR:-/data/data/com.termux/files/usr/tmp}"
     JDTLS_TMP="$TMP_DIR/$JDTLS_ARCHIVE"
 
@@ -158,7 +159,7 @@ if command -v python3 >/dev/null 2>&1 && { [[ ! -x "$HOME/.local/bin/yamllint" ]
         python3 -m venv --system-site-packages "$DEVOPS_VENV"
     fi
     "$DEVOPS_VENV/bin/pip" install --upgrade pip
-    "$DEVOPS_VENV/bin/pip" install yamllint ansible-lint
+    "$DEVOPS_VENV/bin/pip" install "yamllint==1.38.0" "ansible-lint==26.11.1"
     mkdir -p "$HOME/.local/bin"
     ln -sf "$DEVOPS_VENV/bin/yamllint" "$HOME/.local/bin/yamllint"
     # Wrapper prevents ansible-lint "PATH altered" warning when invoked outside the venv

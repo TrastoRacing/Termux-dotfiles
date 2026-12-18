@@ -18,32 +18,58 @@ Optimized for mobile productivity with hardware keyboards, trackpads, and touch 
 
 ## Quick Start
 
-To provision this complete environment on a clean Termux installation, run:
+> [!NOTE]
+> **Requirements:** Android (`aarch64`) running **Termux from F-Droid or GitHub Releases** (the Google Play build is deprecated and unsupported).
+
+To provision this complete environment on a clean Termux installation (no GitHub account or credentials required), run:
 
 ```bash
+pkg update -y && pkg upgrade -y
 pkg install -y git chezmoi
-chezmoi init --apply TrastoRacing/Termux-dotfiles
+chezmoi init --apply https://github.com/TrastoRacing/Termux-dotfiles.git
 ```
 
-The automated provisioning scripts will:
+### Alternative: Local Clone Detached From Upstream
 
-1. Install all native Termux packages and command-line utilities.
-2. Install global Node.js language servers, formatters, and linters.
-3. Configure Zsh as the default login shell.
-4. Set up the MesloLGS Nerd Font and Tokyo Night terminal color scheme.
-5. Clone and wire essential Zsh plugins (`zsh-autosuggestions`, `zsh-syntax-highlighting`).
-6. Download the official `bottom` (`btm`) monitoring binary for Android aarch64.
-7. Generate a local encryption key for Atuin command history.
-8. Initialize and restore LazyVim plugins according to the lockfile.
+If you want to inspect the files first or maintain your own independent local chezmoi repository without a remote pointing upstream:
+
+```bash
+pkg update -y && pkg upgrade -y
+pkg install -y git chezmoi
+git clone https://github.com/TrastoRacing/Termux-dotfiles.git ~/.local/share/chezmoi
+git -C ~/.local/share/chezmoi remote remove origin
+chezmoi apply
+```
+
+The automated provisioning scripts (`run_once_before_01` and `run_once_after_02`) will:
+
+1. Install native Termux packages (`zsh`, `neovim`, `tmux`, `yazi`, `openjdk-21`, `maven`, `gradle`, `kotlin`, `helm`, `helm-ls`, `kubectl`, `k9s`, `kubecolor`, `sops`, `age`, `openssl-tool`, `gitleaks`, and CLI utilities).
+2. Install pinned global Node.js language servers, formatters, and linters (`yaml-language-server`, `docker-langserver`, `docker-compose-langserver`, `ansible-language-server`, `vtsls`, `pyright`, `prettier`, `markdownlint-cli2`, etc.).
+3. Configure Zsh as the default login shell and reload Termux styling (MesloLGS Nerd Font and Tokyo Night color scheme).
+4. Restore LazyVim plugins from `lazy-lock.json` and clone pinned Zsh plugins (`zsh-autosuggestions`, `zsh-syntax-highlighting`).
+5. Warm up the offline `tealdeer` (`tldr`) cache and generate a local encryption key for Atuin command history.
+6. Download and verify SHA-256 checksums for `bottom` (`btm`), Eclipse `jdtls` (`1.61.0`) + `lombok` (`1.18.48`), and `dotenv-linter` (`4.0.0`).
+7. Create an isolated Python venv (`~/.local/share/devops-venv`) with pinned `yamllint` (`1.38.0`) and `ansible-lint` (`26.11.1`) linked into `~/.local/bin/`.
 
 ### Post-Installation Setup
 
-Because this repository strictly enforces a zero-secrets baseline, personal Git identity attributes are omitted. After initialization, configure your personal Git commit credentials in `~/.gitconfig` (keeping your identity separate from the tracked chezmoi configuration in `~/.config/git/config`):
+1. **Start Zsh:** Restart Termux or run `exec zsh` to enter your configured Zsh environment.
+2. **Configure Personal Git Identity:** Personal commit credentials are omitted under the zero-secrets policy. Set your identity in `~/.gitconfig` (kept separate from the tracked config in `~/.config/git/config`):
 
-```bash
-git config --file ~/.gitconfig user.name "Your Name"
-git config --file ~/.gitconfig user.email "your.email@example.com"
-```
+   ```bash
+   git config --file ~/.gitconfig user.name "Your Name"
+   git config --file ~/.gitconfig user.email "your.email@example.com"
+   ```
+
+3. **First Neovim Launch:** Run `nvim` once and allow Mason and Treesitter a moment to install Neovim-managed tools (`hadolint`, `kotlin-language-server`, `ktlint`, Java/Kotlin DAP adapters, and Treesitter parsers).
+4. **Optional Android Integration:** Install the **Termux:API** companion app (F-Droid/GitHub Releases) to enable the Android clipboard bridge (`termux-clipboard-set/get`), and run `termux-setup-storage` if you want access to `/storage/emulated/0/Documents`.
+5. **Optional Local `age` Key for SOPS:** If you edit SOPS-encrypted files, generate a local keypair (`~/.zshrc` exports `SOPS_AGE_KEY_FILE` automatically when present):
+
+   ```bash
+   mkdir -p ~/.config/sops/age
+   age-keygen -o ~/.config/sops/age/keys.txt
+   chmod 600 ~/.config/sops/age/keys.txt
+   ```
 
 ---
 
