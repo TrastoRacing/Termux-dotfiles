@@ -77,8 +77,8 @@ The automated provisioning scripts (`run_once_before_01` and `run_once_after_02`
 
 | Tool | Role | Configuration Highlights |
 | :--- | :--- | :--- |
-| **Zsh & Oh My Posh** | Interactive Shell | Powerlevel10k Classic prompt, history sharing, directory hashing, and fast completion. |
-| **Tmux** | Terminal Multiplexer | Session persistence against Android process suspension, hardware keyboard splits, and trackpad support. |
+| **Zsh & Oh My Posh** | Interactive Shell | Powerlevel10k Classic prompt, history sharing, FZF Tmux popups, shell helpers (`rgi`, `vf`, `fo`, `fgb`, `fgl`, `ftldr`), and fast completion. |
+| **Tmux** | Terminal Multiplexer | Session persistence against Android process suspension, hardware keyboard splits, floating FZF session/window switcher (`Ctrl + a` then `f`), and trackpad support. |
 | **Neovim & LazyVim** | Code Editor / IDE | Tokyo Night Moon on Neovim 0.13+, native `virtual_lines` diagnostics & multicursors, open-source Java/Kotlin IDE & DAP (`jdtls`, `kotlin-language-server`, `ktlint`, `nvim-dap`), DevOps & Cloud stack (`yamllint`, `docker-compose`, `dotenv-linter`, `helm_ls`, `schema-companion`, `ecolog`, `ansible-lint`, in-memory `sops`/`age`), `smart-splits` Tmux bridge, `quicker`, `cloak`, `yanky`, `chezmoi`, touch minimap, auto-save, and Lazygit. |
 | **Yazi** | File Manager | Asynchronous TUI file manager with image, PDF, and video previews, plus Android clipboard sync. |
 | **Mise** | Polyglot Runtime Manager | High-performance Rust manager replacing `nvm`/`pyenv`/`asdf` for instant project-level toolchain switching. |
@@ -114,7 +114,7 @@ Comprehensive reference guides for individual applications are available in the 
 
 This repository adheres to a strict zero-secrets policy:
 
-- No SSH keys, GPG keys, or personal credentials are included.
+- No SSH, GPG, or SOPS/age keys, nor personal credentials are included.
 - No Git credentials, GitHub tokens, or email addresses are tracked.
 - Shell histories, machine caches, and runtime databases are excluded via `.gitignore` and `.chezmoiignore`.
 - Sensitive dotfile targets are deployed with restricted permissions (`0600`/`0700`).
